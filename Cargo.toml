@@ -1,0 +1,14 @@
+[package]
+name = "{{crate_name}}"
+version = "0.1.0"
+edition = "2021"
+{% if project_kind == "bin" %}
+[[bin]]
+name = "{{crate_name}}"
+path = "src/main.rs"
+{%- endif %}
+{% if project_kind == "lib" %}
+[lib]
+name = "{{crate_name}}"
+path = "src/lib.rs"
+{%- endif %}

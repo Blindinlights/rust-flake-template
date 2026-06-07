@@ -1,0 +1,64 @@
+[template]
+cargo_generate_version = ">=0.18.0"
+
+[placeholders.project_kind]
+type = "string"
+prompt = "Project type"
+choices = ["bin", "lib"]
+default = "bin"
+
+[placeholders.use_flake]
+type = "bool"
+prompt = "Generate Nix flake?"
+default = true
+
+[placeholders.use_treefmt]
+type = "bool"
+prompt = "Enable treefmt-nix?"
+default = true
+
+[placeholders.use_just]
+type = "bool"
+prompt = "Generate justfile?"
+default = true
+
+[placeholders.use_direnv]
+type = "bool"
+prompt = "Generate .envrc?"
+default = true
+
+[placeholders.use_github_actions]
+type = "bool"
+prompt = "Generate GitHub Actions CI?"
+default = false
+
+[placeholders.use_rust_overlay]
+type = "bool"
+prompt = "Use rust-overlay?"
+default = false
+
+[placeholders.use_nix_build]
+type = "bool"
+prompt = "Enable nix build (packages.default)?"
+default = false
+
+[conditional.'project_kind == "lib"']
+ignore = ["src/main.rs"]
+
+[conditional.'project_kind == "bin"']
+ignore = ["src/lib.rs"]
+
+[conditional.'!use_flake']
+ignore = ["flake.nix", "nix/"]
+
+[conditional.'!use_treefmt']
+ignore = ["nix/modules/treefmt.nix"]
+
+[conditional.'!use_just']
+ignore = ["justfile"]
+
+[conditional.'!use_direnv']
+ignore = [".envrc"]
+
+[conditional.'!use_github_actions']
+ignore = [".github/"]
